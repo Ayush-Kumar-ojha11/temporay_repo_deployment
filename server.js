@@ -687,13 +687,13 @@ app.delete(
 // ── Frontend Static Files ────────────────────────────
 app.use(express.static(path.join(__dirname, "proj3", "dist")));
 
-app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "proj3", "dist", "index.html"));
+app.use("/api", (req, res) => {
+  res.status(404).json({ error: `Route ${req.method} ${req.path} not found.` });
 });
 
-// ── 404 API ──────────────────────────────────────────
-app.use("/api/*", (req, res) => {
-  res.status(404).json({ error: `Route ${req.method} ${req.path} not found.` });
+// React fallback (must be after all APIs)
+app.use((req, res) => {
+  res.sendFile(path.join(__dirname, "proj3", "dist", "index.html"));
 });
 
 app.use((err, req, res, _next) => {
